@@ -8,6 +8,12 @@ export interface Project {
   hasAccent?: boolean;
   subtitle?: string;
 }
+export const toWorkSlug = (title: string) =>
+  title
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 
 export interface NavItem {
   label: string;

@@ -1,5 +1,14 @@
 {
   "name": "Studio Graphic Portfolio",
-  "description": "A high-end, minimalist graphic design portfolio featuring a bento-style grid, smooth animations, and an AI-powered design consultant.",
-  "requestFramePermissions": []
+  "description": "Magicvibe is a design studio creating bold brand identities, immersive digital experiences, and visual systems that help businesses stand out.",
+  "requestFramePermissions": [],
+  "seo": {
+    "title": "Magicvibe | Graphic Design Studio",
+    "robots": "index, follow",
+    "canonical": {
+      "home": "https://magicvibe.in/",
+      "work": "https://magicvibe.in/work",
+      "contact": "https://magicvibe.in/contact"
+    }
+  }
 }

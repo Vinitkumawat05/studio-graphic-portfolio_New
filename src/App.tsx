@@ -11,6 +11,7 @@ import ServicesSection from './components/ServicesSection';
 import { Project } from './types';
 import { motion } from 'motion/react';
 import TestimonialsSection from './components/TestimonialsSection';
+import { CursorDrivenParticleLogo } from './components/magic-vibe-particle-logo';
 
 const App: React.FC = () => {
   const projects: Project[] = [
@@ -43,6 +44,13 @@ const App: React.FC = () => {
       category: 'Brand Identity',
       imageUrl: '/images/Truefram-01.jpg',
       size: 'medium',
+    },
+    {
+      id: '5',
+      title: 'Arvino Spaces',
+      category: 'Brand Identity',
+      imageUrl: '/images/Arvino_spaces-01.jpg',
+      size: 'medium',
     }
   ];
 
@@ -57,9 +65,17 @@ const App: React.FC = () => {
     <div className="min-h-screen bg-[#1C1C1C] text-[#ECE8DF] selection:bg-[#ECE8DF] selection:text-[#1C1C1C]">
       <main className="px-6 md:px-8 lg:px-20 max-w-[2200px] mx-auto">
         <Hero />
-        
+
+        <div
+          role="img"
+          aria-label="Magic Vibe"
+          className="mb-4 h-[clamp(150px,18vw,300px)] md:mb-6"
+        >
+          <CursorDrivenParticleLogo logoScale={1} />
+        </div>
+
         {/* Work Section */}
-        <section id="work" className="pt-[40px] pb-0 md:pb-40">
+        <section id="work" className="pt-0 pb-0 md:pb-40">
           {/* Work section header and button removed as requested */}
           <PortfolioGrid projects={projects} />
         </section>
@@ -82,5 +98,3 @@ const App: React.FC = () => {
 };
 
 export default App;
-
-

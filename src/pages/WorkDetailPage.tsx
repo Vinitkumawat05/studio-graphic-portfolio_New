@@ -2,7 +2,7 @@ import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import Footer from '../components/Footer';
-import { Project } from '../types';
+import { Project, toWorkSlug } from '../types';
 
 interface WorkDetail extends Project {
   projectType?: string;
@@ -17,7 +17,7 @@ interface WorkDetail extends Project {
 }
 
 const WorkDetailPage: React.FC = () => {
-  const { id } = useParams<{ id: string }>();
+  const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const localImage = (fileName: string) => `/images/${encodeURIComponent(fileName)}`;
   const visionToMomentuImages = Array.from({ length: 8 }, (_, index) => {
@@ -49,11 +49,11 @@ const WorkDetailPage: React.FC = () => {
   // Scroll to top on component mount
   React.useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-  }, [id]);
+  }, [slug]);
 
   // Detailed project data
   const allProjects: Record<string, WorkDetail> = {
-    '1': {
+    'vision-to-momentum': {
       id: '1',
       title: 'Vision to momentum',
       category: 'Brand Identity',
@@ -74,7 +74,7 @@ const WorkDetailPage: React.FC = () => {
       ],
       images: visionToMomentuImages
     },
-    '2': {
+    lumea: {
       id: '2',
       title: 'Lumea',
       category: 'Web Design',
@@ -95,7 +95,7 @@ const WorkDetailPage: React.FC = () => {
       ],
       images: lumeaImages
     },
-    '3': {
+    oceanic: {
       id: '3',
       title: 'Oceanic',
       category: 'UI/UX',
@@ -116,7 +116,7 @@ const WorkDetailPage: React.FC = () => {
       ],
       images: oceanicContraImages
     },
-    '4': {
+    'true-farm': {
       id: '4',
       title: 'True Farm',
       category: 'Brand Identity',
@@ -132,7 +132,7 @@ const WorkDetailPage: React.FC = () => {
       results: [],
       images: trueframImages
     },
-    '5': {
+    'arvino-spaces': {
       id: '5',
       title: 'Arvino Spaces',
       category: 'Brand Identity',
@@ -150,10 +150,10 @@ const WorkDetailPage: React.FC = () => {
     }
   };
 
-  const currentProject = id ? allProjects[id] : null;
-  
-  // Get related projects (other projects)
-  const relatedProjects = Object.values(allProjects).filter(p => p.id !== id).slice(0, 3);
+  // Get all remaining projects for the horizontal scroll gallery
+  const currentProject = slug ? allProjects[slug] : null;
+  const relatedProjects = Object.values(allProjects).filter(p => p.id !== currentProject?.id);
+  const loopedProjects = [...relatedProjects, ...relatedProjects];
 
   if (!currentProject) {
     return (
@@ -480,25 +480,25 @@ const WorkDetailPage: React.FC = () => {
         <motion.section {...sectionReveal} className="mb-0">
           <h2 className="text-[30px] md:text-6xl font-normal tracking-[-1px] md:tracking-[0px] leading-[45px] md:leading-tight md:mb-8 md:mt-8 mb-4 mt-3">More Projects</h2>
           
-          <div className="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:p-0">
-            {relatedProjects.map((project, idx) => (
+          <div className="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth pb-3 cursor-grab active:cursor-grabbing md:mx-0 md:gap-8 md:p-0">
+            {loopedProjects.map((project, idx) => (
               <motion.div
-                key={project.id}
+                key={`${project.id}-${idx}`}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.1 }}
                 onClick={() => {
                   window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-                  navigate(`/work/${project.id}`);
+                  navigate(`/work/${toWorkSlug(project.title)}`);
                 }}
-                className="group min-w-[68vw] max-w-[260px] shrink-0 snap-start cursor-pointer md:min-w-0 md:max-w-none md:shrink"
+                className="group min-w-[433.863px] w-[433.863px] max-w-[433.863px] shrink-0 snap-start cursor-pointer"
               >
                 <div className="relative mb-4 overflow-hidden rounded-[12px] border border-white/10 bg-white/5 transition-all md:mb-6">
                   <img
                     src={project.imageUrl}
                     alt={project.title}
                     onError={handleImageError}
-                    className="block h-auto w-full opacity-100"
+                    className="block h-[244.038px] w-full object-cover opacity-100"
                   />
                 </div>
               </motion.div>

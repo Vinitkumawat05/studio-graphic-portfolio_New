@@ -68,11 +68,10 @@ const HomePage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white text-black selection:bg-black selection:text-white overflow-x-hidden">
       <main className="px-6 md:px-8 lg:px-20 max-w-[2000px] mx-auto">
-        <div className="pt-32">
-          <Hero />
+        <Hero />
         
           {/* Work Section */}
-          <section id="work" className="pt-[40px] pb-0 md:py-32">
+          <section id="work" className="pt-0 pb-0 md:pb-40">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-24">
               <div>
                 <p className="text-[#a3e635] text-[10px] font-black tracking-[0.5em] uppercase mb-4">Curated Selections</p>
@@ -111,7 +110,7 @@ const HomePage: React.FC = () => {
           <FAQ />
           <LaptopBanner />
           <TestimonialsSection />
-        </div> {/* <-- Close pt-32 wrapper */}
+        
       </main>
       <HorizontalTextScroll />
       <Footer />

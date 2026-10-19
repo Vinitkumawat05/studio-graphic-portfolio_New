@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Footer from '../components/Footer';
-import { Project } from '../types';
+import { Project, toWorkSlug } from '../types';
 
 const WorkPage: React.FC = () => {
   const [filter, setFilter] = useState('All');
@@ -58,11 +58,11 @@ const WorkPage: React.FC = () => {
             <div key={project.id} className="flex flex-col">
               <div
                 className="block relative w-full rounded-[12px] bg-white overflow-hidden cursor-pointer"
-                onClick={() => navigate(`/work/${project.id}`)}
+                onClick={() => navigate(`/work/${toWorkSlug(project.title)}`)}
                 title={project.title}
                 tabIndex={0}
                 role="button"
-                onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') navigate(`/work/${project.id}`); }}
+                              onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') navigate(`/work/${toWorkSlug(project.title)}`); }}
               >
                 <img
                   src={project.imageUrl}
