@@ -76,7 +76,6 @@ const App: React.FC = () => {
 
         {/* Work Section */}
         <section id="work" className="pt-0 pb-0 md:pb-40">
-          {/* Work section header and button removed as requested */}
           <PortfolioGrid projects={projects} />
         </section>
 

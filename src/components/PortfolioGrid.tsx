@@ -2,7 +2,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, MousePointerClick } from 'lucide-react';
 import { Project, toWorkSlug } from '../types';
 
 interface PortfolioGridProps {
@@ -14,9 +13,6 @@ const AUTO_ADVANCE_MS = 6500;
 const PortfolioGrid: React.FC<PortfolioGridProps> = ({ projects }) => {
   const navigate = useNavigate();
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
-  const [cursorType, setCursorType] = useState<'prev' | 'next' | null>(null);
-  const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
   const sectionRef = useRef<HTMLDivElement | null>(null);
   const touchStartXRef = useRef<number | null>(null);
 
@@ -62,31 +58,6 @@ const PortfolioGrid: React.FC<PortfolioGridProps> = ({ projects }) => {
     const image = new Image();
     image.src = nextProject.imageUrl;
   }, [currentIndex, projects]);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(pointer: coarse)');
-
-    const updateTouchState = () => setIsTouchDevice(mediaQuery.matches);
-
-    updateTouchState();
-    mediaQuery.addEventListener('change', updateTouchState);
-
-    return () => mediaQuery.removeEventListener('change', updateTouchState);
-  }, []);
-
-  const handlePointerMove = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (isTouchDevice || !sectionRef.current) return;
-
-    const rect = sectionRef.current.getBoundingClientRect();
-    const relativeX = (event.clientX - rect.left) / rect.width;
-
-    setCursorPosition({ x: event.clientX, y: event.clientY });
-    setCursorType(relativeX < 0.3 ? 'prev' : relativeX > 0.7 ? 'next' : null);
-  };
-
-  const handlePointerLeave = () => {
-    setCursorType(null);
-  };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'ArrowRight') {
@@ -141,8 +112,6 @@ const PortfolioGrid: React.FC<PortfolioGridProps> = ({ projects }) => {
         onKeyDown={handleKeyDown}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        onMouseMove={handlePointerMove}
-        onMouseLeave={handlePointerLeave}
       >
         <div className="absolute inset-x-4 top-4 z-30 flex gap-2 md:gap-3">
           {projects.map((project, index) => {
@@ -195,7 +164,6 @@ const PortfolioGrid: React.FC<PortfolioGridProps> = ({ projects }) => {
               onClick={goToPrevious}
               aria-label="Previous project"
               className="relative h-full w-[30%] border-0 bg-transparent outline-none"
-              style={isTouchDevice ? undefined : { cursor: 'none' }}
             />
 
             <button
@@ -203,7 +171,6 @@ const PortfolioGrid: React.FC<PortfolioGridProps> = ({ projects }) => {
               onClick={openCurrentProject}
               aria-label={`Open ${activeProject.title}`}
               className="relative h-full w-[40%] border-0 bg-transparent outline-none"
-              style={isTouchDevice ? undefined : { cursor: 'pointer' }}
             />
 
             <button
@@ -211,28 +178,8 @@ const PortfolioGrid: React.FC<PortfolioGridProps> = ({ projects }) => {
               onClick={goToNext}
               aria-label="Next project"
               className="relative h-full w-[30%] border-0 bg-transparent outline-none"
-              style={isTouchDevice ? undefined : { cursor: 'none' }}
             />
           </div>
-
-          {!isTouchDevice && (
-            <div
-              className="pointer-events-none fixed left-0 top-0 z-[60]"
-              style={{
-                opacity: cursorType ? 1 : 0,
-                transform: `translate(${cursorPosition.x}px, ${cursorPosition.y}px) translate(-50%, -50%)`,
-                transition: 'opacity 120ms ease-out',
-                willChange: 'transform'
-              }}
-              aria-hidden="true"
-            >
-              <img
-                src={cursorType === 'prev' ? '/assets/icon/previus-arrow.png' : '/assets/icon/next-arrow.png'}
-                alt=""
-                className="block h-28 w-28 drop-shadow-[0_0_16px_rgba(255,255,255,0.45)] md:h-40 md:w-40"
-              />
-            </div>
-          )}
 
           <div className="absolute inset-x-0 bottom-0 z-30 flex justify-center pb-5 md:pb-8">
             <div className="flex flex-col items-center text-center text-white">

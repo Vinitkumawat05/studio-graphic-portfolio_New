@@ -90,7 +90,7 @@ const root = ReactDOM.createRoot(rootElement);
 root.render(
   <React.StrictMode>
     <Router>
-      <div className="min-h-screen bg-[#1C1C1C] text-[#ECE8DF] selection:bg-[#ECE8DF] selection:text-[#1C1C1C] overflow-x-hidden">
+      <div className="min-h-screen bg-[#1C1C1C] text-[#ECE8DF] selection:bg-[#ECE8DF] selection:text-[#1C1C1C] overflow-x-clip">
         <ScrollToTop />
         <Navbar />
         <Routes>
@@ -105,4 +105,3 @@ root.render(
     </Router>
   </React.StrictMode>
 );
-
